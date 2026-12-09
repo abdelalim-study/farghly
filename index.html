@@ -337,7 +337,7 @@
       <div class="card">
         <div class="card-head">
           <h2>خطة اليوم بالساعات</h2>
-          <span class="count" id="blockCount">0 / 0</span>
+          <span class="count" id="blockCount">0 من 0</span>
         </div>
         <div class="bar"><span id="dayBar"></span></div>
         <ul class="blocks" id="blockList"></ul>
@@ -383,7 +383,7 @@
       <div class="card">
         <div class="card-head">
           <h2 id="reviewDateTitle">—</h2>
-          <span class="count" id="reviewBlockCount">0 / 0</span>
+          <span class="count" id="reviewBlockCount">0 من 0</span>
         </div>
         <div id="reviewBlocks"></div>
       </div>
@@ -617,7 +617,7 @@
     var list = sortedBlocks(d);
     var done = 0;
     list.forEach(function (b) { if (b.done) done++; });
-    $("#blockCount").textContent = done + " / " + list.length;
+    $("#blockCount").textContent = done + " من " + list.length;
     $("#dayBar").style.width = list.length ? Math.round((done / list.length) * 100) + "%" : "0%";
 
     var ul = $("#blockList");
@@ -660,7 +660,7 @@
     var blocks = d ? sortedBlocks(d) : [];
     var done = 0;
     blocks.forEach(function (b) { if (b.done) done++; });
-    $("#reviewBlockCount").textContent = done + " / " + blocks.length;
+    $("#reviewBlockCount").textContent = done + " من " + blocks.length;
 
     if (!blocks.length) {
       $("#reviewBlocks").innerHTML = '<div class="empty">مفيش بلوكات مسجلة في اليوم ده.</div>';
