@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0e14">
+<meta name="description" content="منصة المذاكرة اليومية للبروفيسور عبد العليم فرغلي">
+<title>Professor Abdel Aleem Farghly</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#080b11;
+    --bg2:#0b1017;
+    --card:#111825;
+    --card-2:#0d141d;
+    --line:#1d2635;
+    --line-2:#26313f;
+    --text:#e9eff8;
+    --muted:#8fa0b7;
+    --muted-2:#6d7d92;
+    --gold:#e9c46a;
+    --gold-2:#c79a3c;
+    --mint:#5ad1b0;
+    --danger:#e07a7a;
+    --radius:18px;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(900px 480px at 100% -10%, rgba(233,196,106,.10), transparent 60%),
+      radial-gradient(700px 420px at 0% 0%, rgba(90,209,176,.07), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:"Cairo", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  button,input,textarea{font-family:inherit;font-size:inherit;color:inherit}
+  button{cursor:pointer}
+  .wrap{
+    max-width:560px;
+    margin:0 auto;
+    padding:18px 14px calc(96px + env(safe-area-inset-bottom));
+  }
+
+  /* ---------- hero ---------- */
+  .hero{padding:6px 4px 14px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .mono{
+    flex:0 0 auto;
+    width:52px;height:52px;border-radius:16px;
+    display:grid;place-items:center;
+    font-weight:800;font-size:19px;letter-spacing:.5px;
+    color:#11161f;
+    background:linear-gradient(150deg,#f2d488,var(--gold-2));
+    box-shadow:0 6px 18px rgba(233,196,106,.22);
+  }
+  .brand-text{min-width:0}
+  h1{
+    margin:0;
+    font-size:clamp(19px,5.2vw,25px);
+    line-height:1.2;
+    font-weight:800;
+    letter-spacing:.2px;
+    color:#f5f8fc;
+  }
+  .ar-name{
+    margin:3px 0 0;
+    font-size:13px;
+    font-weight:600;
+    color:var(--gold);
+    letter-spacing:.2px;
+  }
+  .tag{
+    margin:2px 0 0;
+    font-size:12px;
+    color:var(--muted-2);
+  }
+
+  .quote{
+    margin-top:14px;
+    display:flex;align-items:center;gap:10px;
+    background:linear-gradient(180deg,rgba(233,196,106,.10),rgba(233,196,106,.04));
+    border:1px solid rgba(233,196,106,.22);
+    border-radius:14px;
+    padding:10px 12px;
+  }
+  .quote p{margin:0;flex:1;font-size:14.5px;font-weight:600;color:#f0e4c6}
+  .quote button{
+    flex:0 0 auto;
+    width:36px;height:36px;border-radius:11px;
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.08);
+    color:var(--gold);
+    font-size:16px;line-height:1;
+    display:grid;place-items:center;
+  }
+  .quote button:active{transform:scale(.96)}
+
+  /* ---------- cards ---------- */
+  .card{
+    background:linear-gradient(180deg,var(--card),var(--card-2));
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:15px;
+    margin-top:13px;
+    box-shadow:var(--shadow);
+  }
+  .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .card-head h2{margin:0;font-size:15.5px;font-weight:700}
+  .count{
+    font-size:12px;font-weight:600;color:var(--gold);
+    background:rgba(233,196,106,.10);
+    border:1px solid rgba(233,196,106,.18);
+    padding:2px 9px;border-radius:999px;
+  }
+  .hint{margin:0;font-size:12px;color:var(--muted-2)}
+
+  /* date card */
+  .datecard{
+    background:linear-gradient(160deg,#141d2a,#0e141d);
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+  }
+  .kicker{font-size:12px;color:var(--muted-2);font-weight:600}
+  .datebig{font-size:clamp(17px,4.6vw,21px);font-weight:800;margin-top:2px}
+  .streakchip{
+    flex:0 0 auto;
+    display:flex;align-items:center;gap:6px;
+    background:rgba(233,196,106,.10);
+    border:1px solid rgba(233,196,106,.22);
+    border-radius:999px;padding:7px 12px;
+    font-weight:800;font-size:15px;color:#f6dfa8;
+  }
+
+  /* progress */
+  .bar{height:7px;border-radius:999px;background:#1a2230;overflow:hidden;margin:2px 0 12px}
+  .bar span{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--mint),#3fb99a);transition:width .25s ease}
+
+  /* blocks */
+  .blocks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+  .block{
+    display:grid;
+    grid-template-columns:auto 1fr auto auto;
+    align-items:center;
+    gap:10px;
+    background:#0f1621;
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:9px 11px;
+    border-right:3px solid rgba(233,196,106,.55);
+  }
+  .block.done{opacity:.62;border-right-color:rgba(90,209,176,.6)}
+  .tpill{
+    font-variant-numeric:tabular-nums;
+    font-size:12.5px;font-weight:700;color:#0f1621;
+    background:linear-gradient(150deg,#f2d488,var(--gold-2));
+    border-radius:9px;padding:4px 8px;white-space:nowrap;
+  }
+  .block.done .tpill{background:linear-gradient(150deg,#8ee3cb,#43b79b)}
+  .bsubject{font-size:14.5px;font-weight:600;overflow-wrap:anywhere}
+  .block.done .bsubject{text-decoration:line-through;text-decoration-thickness:1px;color:#cbd6e4}
+  .tick,.del{
+    width:34px;height:34px;border-radius:10px;
+    display:grid;place-items:center;
+    background:rgba(255,255,255,.04);
+    border:1px solid var(--line-2);
+    color:var(--muted);
+    font-size:14px;line-height:1;
+  }
+  .tick{color:#0f1621;background:#26313f;border-color:#2f3b4b}
+  .block.done .tick{background:linear-gradient(150deg,#8ee3cb,#43b79b);border-color:transparent;color:#08201a}
+  .del{color:var(--danger);font-size:15px}
+  .empty{
+    text-align:center;color:var(--muted-2);font-size:13px;
+    border:1px dashed var(--line-2);border-radius:14px;padding:16px 12px;
+  }
+
+  /* forms */
+  .row{display:flex;gap:8px;margin-top:11px;align-items:stretch}
+  .row input[type=time]{
+    flex:0 0 108px;
+    background:#0d141d;border:1px solid var(--line-2);border-radius:13px;
+    padding:0 10px;height:48px;
+    color:#f0e4c6;font-weight:700;font-variant-numeric:tabular-nums;
+  }
+  .row input[type=text]{
+    flex:1 1 auto;min-width:0;
+    background:#0d141d;border:1px solid var(--line-2);border-radius:13px;
+    padding:0 13px;height:48px;
+  }
+  .row input::placeholder{color:#63738a}
+  .row input:focus,textarea:focus,.datefield:focus{outline:none;border-color:rgba(233,196,106,.65);box-shadow:0 0 0 3px rgba(233,196,106,.12)}
+  .add{
+    flex:0 0 auto;height:48px;padding:0 18px;border:none;border-radius:13px;
+    background:linear-gradient(150deg,#f2d488,var(--gold-2));
+    color:#141a23;font-weight:800;font-size:14.5px;
+    box-shadow:0 6px 16px rgba(233,196,106,.18);
+  }
+  .add:active{transform:scale(.98)}
+
+  textarea{
+    width:100%;
+    min-height:104px;
+    resize:vertical;
+    background:#0d141d;border:1px solid var(--line-2);border-radius:14px;
+    padding:11px 13px;line-height:1.7;
+  }
+  textarea::placeholder{color:#63738a}
+
+  /* review */
+  .datebar{display:flex;gap:8px;align-items:center}
+  .datefield{
+    flex:1 1 auto;min-width:0;height:48px;
+    background:#0d141d;border:1px solid var(--line-2);border-radius:13px;
+    padding:0 12px;font-weight:700;color:#e9eff8;
+    color-scheme:dark;
+  }
+  .navbtn{
+    flex:0 0 auto;width:48px;height:48px;border-radius:13px;
+    background:#0d141d;border:1px solid var(--line-2);color:var(--muted);
+    font-size:17px;line-height:1;display:grid;place-items:center;
+  }
+  .navbtn:active{background:#131c27}
+  .daychips{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+  .chip{
+    font-size:12.5px;font-weight:600;
+    background:#0f1621;border:1px solid var(--line-2);
+    color:var(--muted);border-radius:999px;padding:6px 11px;
+  }
+  .chip.active{background:rgba(233,196,106,.14);border-color:rgba(233,196,106,.4);color:#f6dfa8}
+  .readblock{
+    display:flex;align-items:center;gap:10px;
+    background:#0f1621;border:1px solid var(--line);border-radius:13px;
+    padding:8px 11px;margin-bottom:8px;
+  }
+  .readblock .mark{width:18px;color:var(--mint);font-weight:800;text-align:center}
+  .readblock.off .mark{color:#46536a}
+  .readblock .bsubject{font-weight:600}
+  .readblock.off .bsubject{color:#93a3b8}
+  .quote-box{
+    white-space:pre-wrap;overflow-wrap:anywhere;
+    background:#0d141d;border:1px solid var(--line);border-radius:13px;
+    padding:11px 13px;font-size:14px;line-height:1.8;color:#dbe5f1;min-height:44px;
+  }
+  .quote-box.muted{color:var(--muted-2);font-style:normal}
+
+  /* streak */
+  .big{
+    display:flex;flex-direction:column;align-items:center;gap:2px;
+    padding:10px 0 4px;
+  }
+  .big .flame{font-size:26px}
+  .big .num{font-size:52px;font-weight:800;line-height:1;color:#f6dfa8;font-variant-numeric:tabular-nums}
+  .big .lbl{font-size:13px;color:var(--muted)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}
+  .stat{background:#0f1621;border:1px solid var(--line);border-radius:13px;padding:10px 8px;text-align:center}
+  .stat b{display:block;font-size:19px;font-weight:800}
+  .stat span{font-size:11.5px;color:var(--muted-2)}
+  .dots{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-start;margin-top:10px}
+  .dot{
+    width:31px;height:31px;border-radius:9px;
+    display:grid;place-items:center;
+    font-size:11.5px;font-weight:700;
+    background:#0f1621;border:1px solid var(--line);color:var(--muted-2);
+  }
+  .dot.on{background:rgba(90,209,176,.16);border-color:rgba(90,209,176,.45);color:#a9ebd7}
+  .dot.today{box-shadow:0 0 0 2px rgba(233,196,106,.35) inset;color:#f6dfa8}
+
+  /* tabs */
+  .tabs{
+    position:fixed;left:0;right:0;bottom:0;z-index:20;
+    display:flex;
+    background:rgba(10,14,20,.92);
+    backdrop-filter:blur(12px);
+    border-top:1px solid var(--line);
+    padding:6px 6px calc(6px + env(safe-area-inset-bottom));
+  }
+  .tabs button{
+    flex:1 1 0;
+    background:none;border:none;
+    padding:8px 4px 7px;border-radius:12px;
+    color:var(--muted-2);font-size:12.5px;font-weight:600;
+    display:flex;flex-direction:column;align-items:center;gap:3px;
+  }
+  .tabs button .ico{font-size:17px;line-height:1}
+  .tabs button.active{color:var(--gold);background:rgba(233,196,106,.08)}
+
+  .banner{
+    background:rgba(224,122,122,.12);
+    border:1px solid rgba(224,122,122,.35);
+    color:#f3c9c9;
+    border-radius:13px;padding:10px 12px;font-size:13px;margin-bottom:12px;
+  }
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  @media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div id="storageBanner" class="banner" hidden>
+    المتصفح مش بيسمح بالحفظ هنا، فأي حاجة تكتبها مش هتفضل بعد ما تقفل الصفحة.
+  </div>
+
+  <header class="hero">
+    <div class="brand">
+      <div class="mono" aria-hidden="true">AF</div>
+      <div class="brand-text">
+        <h1 dir="ltr" style="text-align:right">Professor Abdel Aleem Farghly</h1>
+        <p class="ar-name">البروفيسور عبد العليم فرغلي</p>
+        <p class="tag">منصة المذاكرة اليومية · يومك بالساعات</p>
+      </div>
+    </div>
+    <div class="quote">
+      <p id="quoteText">—</p>
+      <button id="quoteBtn" type="button" aria-label="جملة تحفيزية تانية">⟳</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ DAY ============ -->
+    <section id="view-day">
+      <div class="card datecard">
+        <div>
+          <div class="kicker">النهارده</div>
+          <div class="datebig" id="todayDate">—</div>
+        </div>
+        <div class="streakchip">🔥 <span id="streakChip">0</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>خطة اليوم بالساعات</h2>
+          <span class="count" id="blockCount">0 / 0</span>
+        </div>
+        <div class="bar"><span id="dayBar"></span></div>
+        <ul class="blocks" id="blockList"></ul>
+        <form class="row" id="blockForm" autocomplete="off">
+          <input type="time" id="blockTime" aria-label="وقت البلوك" required>
+          <input type="text" id="blockSubject" placeholder="اسم المادة أو الدرس" aria-label="اسم المادة" maxlength="80" required>
+          <button class="add" type="submit">إضافة</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>ملاحظات اليوم</h2>
+          <span class="hint">بتتحفظ لوحدها</span>
+        </div>
+        <textarea id="dayNote" placeholder="أي حاجة عايز تفتكرها عن النهارده..."></textarea>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>إنجاز النهارده</h2>
+          <span class="hint">محفوظ بالتاريخ</span>
+        </div>
+        <textarea id="dayAchievement" placeholder="إيه اللي خلصته النهارده؟" style="min-height:84px"></textarea>
+      </div>
+    </section>
+
+    <!-- ============ REVIEW ============ -->
+    <section id="view-review" hidden>
+      <div class="card">
+        <div class="card-head">
+          <h2>راجع يوم</h2>
+          <button class="chip" type="button" id="todayJump">النهارده</button>
+        </div>
+        <div class="datebar">
+          <button class="navbtn" type="button" id="prevDay" aria-label="اليوم اللي فات">›</button>
+          <input type="date" class="datefield" id="reviewDate" aria-label="اختار التاريخ">
+          <button class="navbtn" type="button" id="nextDay" aria-label="اليوم اللي جاي">‹</button>
+        </div>
+        <div class="daychips" id="dayChips"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 id="reviewDateTitle">—</h2>
+          <span class="count" id="reviewBlockCount">0 / 0</span>
+        </div>
+        <div id="reviewBlocks"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>ملاحظات اليوم</h2></div>
+        <div class="quote-box muted" id="reviewNote">مفيش ملاحظات مسجلة في اليوم ده.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>إنجاز اليوم</h2></div>
+        <div class="quote-box muted" id="reviewAchievement">مفيش إنجاز مسجل في اليوم ده.</div>
+      </div>
+    </section>
+
+    <!-- ============ STREAK ============ -->
+    <section id="view-streak" hidden>
+      <div class="card">
+        <div class="big">
+          <div class="flame">🔥</div>
+          <div class="num" id="streakNum">0</div>
+          <div class="lbl">يوم ورا يوم فيه إنجاز</div>
+        </div>
+        <div class="stats">
+          <div class="stat"><b id="statBest">0</b><span>أطول سلسلة</span></div>
+          <div class="stat"><b id="statBlocks">0</b><span>بلوك خلصت</span></div>
+          <div class="stat"><b id="statDays">0</b><span>يوم مسجل</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>آخر ١٤ يوم</h2></div>
+        <div class="dots" id="dots"></div>
+        <p class="hint" style="margin-top:10px">اليوم اللي فيه دايرة خضراء يعني كان فيه بلوك متعلم أو إنجاز مكتوب.</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabs">
+    <button type="button" data-view="day" class="active"><span class="ico">☰</span>اليوم</button>
+    <button type="button" data-view="review"><span class="ico">⌛</span>المراجعة</button>
+    <button type="button" data-view="streak"><span class="ico">🔥</span>السلسلة</button>
+  </nav>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var KEY = "farghly_platform_v1";
+
+  var QUOTES = [
+    "عايزين ننجز النهارده يا بطل",
+    "خطوة صغيرة كل يوم أحسن من مفيش",
+    "يومك بالساعات، وإنجازك بالصبر",
+    "ابدأ بأصعب حاجة وهتلاقي الباقي سهل",
+    "اللي بيتعب النهارده بيرتاح بكره",
+    "ساعة تركيز أحسن من يوم كامل تشتيت",
+    "متسبش يومك يعدي فاضي",
+    "كل بلوك بتخلصه بيقربك من هدفك",
+    "خدها واحدة واحدة ومتستعجلش النتيجة",
+    "انت أقرب مما انت فاكر",
+    "المذاكرة عادة، والعادة هي اللي بتبني حد",
+    "بلوك واحد النهارده أحسن من خطة كاملة بكره"
+  ];
+
+  var AR_DAYS = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+  var AR_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+
+  var $ = function (sel) { return document.querySelector(sel); };
+
+  /* ---------------- storage ---------------- */
+  var storageOK = true;
+  var state = { days: {} };
+
+  function storageWorks() {
+    try {
+      var probe = KEY + "__probe";
+      localStorage.setItem(probe, "1");
+      localStorage.removeItem(probe);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function load() {
+    if (!storageWorks()) { storageOK = false; return; }
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return;
+      var parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object" && parsed.days && typeof parsed.days === "object") {
+        state.days = parsed.days;
+      }
+    } catch (e) {
+      storageOK = false;
+    }
+  }
+
+  function save() {
+    if (!storageOK) return;
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ days: state.days }));
+    } catch (e) {
+      storageOK = false;
+      showBanner();
+    }
+  }
+
+  function showBanner() {
+    var b = $("#storageBanner");
+    if (b) b.hidden = false;
+  }
+
+  /* ---------------- dates & times ---------------- */
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function keyOf(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function parseKey(k) {
+    var p = String(k).split("-");
+    return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  }
+  function todayKey() { return keyOf(new Date()); }
+  function addDays(d, n) { var c = new Date(d.getTime()); c.setDate(c.getDate() + n); return c; }
+  function longDate(d) {
+    return AR_DAYS[d.getDay()] + "، " + d.getDate() + " " + AR_MONTHS[d.getMonth()] + " " + d.getFullYear();
+  }
+  function shortDate(d) { return d.getDate() + " " + AR_MONTHS[d.getMonth()]; }
+  function fmtTime(hhmm) {
+    if (!hhmm) return "";
+    var p = String(hhmm).split(":");
+    var h = Number(p[0]);
+    var m = Number(p[1] || 0);
+    if (isNaN(h)) return hhmm;
+    var suffix = h < 12 ? "ص" : "م";
+    var h12 = h % 12;
+    if (h12 === 0) h12 = 12;
+    return h12 + ":" + pad(m) + " " + suffix;
+  }
+
+  /* ---------------- day records ---------------- */
+  function emptyDay() { return { blocks: [], note: "", achievement: "" }; }
+  function getDay(k, create) {
+    var d = state.days[k];
+    if (!d || typeof d !== "object") {
+      if (!create) return null;
+      d = emptyDay();
+      state.days[k] = d;
+    }
+    if (!Array.isArray(d.blocks)) d.blocks = [];
+    if (typeof d.note !== "string") d.note = "";
+    if (typeof d.achievement !== "string") d.achievement = "";
+    return d;
+  }
+  function sortedBlocks(d) {
+    return d.blocks.slice().sort(function (a, b) {
+      var t = String(a.time || "").localeCompare(String(b.time || ""));
+      return t !== 0 ? t : String(a.id).localeCompare(String(b.id));
+    });
+  }
+  function dayHasProgress(d) {
+    if (!d) return false;
+    if (typeof d.achievement === "string" && d.achievement.trim() !== "") return true;
+    if (!Array.isArray(d.blocks)) return false;
+    for (var i = 0; i < d.blocks.length; i++) if (d.blocks[i].done) return true;
+    return false;
+  }
+  function dayHasAnything(d) {
+    if (!d) return false;
+    if (d.blocks && d.blocks.length) return true;
+    if (d.note && d.note.trim() !== "") return true;
+    if (d.achievement && d.achievement.trim() !== "") return true;
+    return false;
+  }
+  function currentStreak() {
+    var cursor = new Date();
+    var key = keyOf(cursor);
+    if (!dayHasProgress(getDay(key, false))) {
+      cursor = addDays(cursor, -1);
+      if (!dayHasProgress(getDay(keyOf(cursor), false))) return 0;
+    }
+    var n = 0;
+    while (dayHasProgress(getDay(keyOf(cursor), false))) {
+      n++;
+      cursor = addDays(cursor, -1);
+    }
+    return n;
+  }
+  function bestStreak() {
+    var keys = Object.keys(state.days).filter(function (k) { return dayHasProgress(state.days[k]); }).sort();
+    var best = 0, run = 0, prev = null;
+    for (var i = 0; i < keys.length; i++) {
+      var d = parseKey(keys[i]);
+      if (prev && keyOf(addDays(prev, 1)) === keys[i]) run++; else run = 1;
+      if (run > best) best = run;
+      prev = d;
+    }
+    return best;
+  }
+  function totals() {
+    var blocks = 0, days = 0;
+    Object.keys(state.days).forEach(function (k) {
+      var d = state.days[k];
+      if (!d || !Array.isArray(d.blocks)) return;
+      var any = false;
+      d.blocks.forEach(function (b) { if (b.done) { blocks++; any = true; } });
+      if (any || (typeof d.achievement === "string" && d.achievement.trim() !== "")) days++;
+    });
+    return { blocks: blocks, days: days };
+  }
+
+  function uid() { return "b" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
+  /* ---------------- quotes ---------------- */
+  function pickQuote() {
+    var el = $("#quoteText");
+    if (!el) return;
+    var idx = Math.floor(Math.random() * QUOTES.length);
+    if (QUOTES.length > 1 && el.dataset.idx === String(idx)) idx = (idx + 1) % QUOTES.length;
+    el.dataset.idx = String(idx);
+    el.textContent = QUOTES[idx];
+  }
+
+  /* ---------------- day view ---------------- */
+  function renderDay() {
+    var key = todayKey();
+    var d = getDay(key, true);
+
+    $("#todayDate").textContent = longDate(new Date());
+    $("#streakChip").textContent = String(currentStreak());
+
+    var list = sortedBlocks(d);
+    var done = 0;
+    list.forEach(function (b) { if (b.done) done++; });
+    $("#blockCount").textContent = done + " / " + list.length;
+    $("#dayBar").style.width = list.length ? Math.round((done / list.length) * 100) + "%" : "0%";
+
+    var ul = $("#blockList");
+    if (!list.length) {
+      ul.innerHTML = '<li class="empty">مفيش بلوكات النهارده. ضيف أول بلوك بوقته تحت.</li>';
+    } else {
+      ul.innerHTML = list.map(function (b) {
+        return '<li class="block' + (b.done ? " done" : "") + '" data-id="' + b.id + '">' +
+          '<span class="tpill">' + esc(fmtTime(b.time)) + "</span>" +
+          '<span class="bsubject">' + esc(b.subject) + "</span>" +
+          '<button class="tick" type="button" data-act="toggle" aria-label="' + (b.done ? "شيل العلامة" : "علم كخلص") + '">' + (b.done ? "✓" : "○") + "</button>" +
+          '<button class="del" type="button" data-act="delete" aria-label="مسح البلوك">✕</button>' +
+          "</li>";
+      }).join("");
+    }
+
+    var note = $("#dayNote");
+    if (document.activeElement !== note) note.value = d.note || "";
+    var ach = $("#dayAchievement");
+    if (document.activeElement !== ach) ach.value = d.achievement || "";
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  /* ---------------- review view ---------------- */
+  var reviewKey = todayKey();
+
+  function renderReview() {
+    var field = $("#reviewDate");
+    if (field.value !== reviewKey) field.value = reviewKey;
+
+    var d = getDay(reviewKey, false);
+    var date = parseKey(reviewKey);
+    $("#reviewDateTitle").textContent = longDate(date);
+
+    var blocks = d ? sortedBlocks(d) : [];
+    var done = 0;
+    blocks.forEach(function (b) { if (b.done) done++; });
+    $("#reviewBlockCount").textContent = done + " / " + blocks.length;
+
+    if (!blocks.length) {
+      $("#reviewBlocks").innerHTML = '<div class="empty">مفيش بلوكات مسجلة في اليوم ده.</div>';
+    } else {
+      $("#reviewBlocks").innerHTML = blocks.map(function (b) {
+        return '<div class="readblock' + (b.done ? "" : " off") + '">' +
+          '<span class="mark">' + (b.done ? "✓" : "○") + "</span>" +
+          '<span class="tpill">' + esc(fmtTime(b.time)) + "</span>" +
+          '<span class="bsubject">' + esc(b.subject) + "</span>" +
+          "</div>";
+      }).join("");
+    }
+
+    var noteEl = $("#reviewNote");
+    if (d && d.note && d.note.trim() !== "") {
+      noteEl.textContent = d.note;
+      noteEl.classList.remove("muted");
+    } else {
+      noteEl.textContent = "مفيش ملاحظات مسجلة في اليوم ده.";
+      noteEl.classList.add("muted");
+    }
+
+    var achEl = $("#reviewAchievement");
+    if (d && d.achievement && d.achievement.trim() !== "") {
+      achEl.textContent = d.achievement;
+      achEl.classList.remove("muted");
+    } else {
+      achEl.textContent = "مفيش إنجاز مسجل في اليوم ده.";
+      achEl.classList.add("muted");
+    }
+
+    renderChips();
+  }
+
+  function renderChips() {
+    var box = $("#dayChips");
+    var out = [];
+    for (var i = 0; i < 14; i++) {
+      var dt = addDays(new Date(), -i);
+      var k = keyOf(dt);
+      if (!dayHasAnything(getDay(k, false))) continue;
+      out.push('<button type="button" class="chip' + (k === reviewKey ? " active" : "") + '" data-key="' + k + '">' +
+        (i === 0 ? "النهارده" : shortDate(dt)) + "</button>");
+    }
+    box.innerHTML = out.length ? out.join("") : '<span class="hint">لسه مفيش أيام فيها حاجة. ابدأ النهارده.</span>';
+  }
+
+  /* ---------------- streak view ---------------- */
+  function renderStreak() {
+    var t = totals();
+    $("#streakNum").textContent = String(currentStreak());
+    $("#statBest").textContent = String(bestStreak());
+    $("#statBlocks").textContent = String(t.blocks);
+    $("#statDays").textContent = String(t.days);
+
+    var html = "";
+    for (var i = 13; i >= 0; i--) {
+      var dt = addDays(new Date(), -i);
+      var k = keyOf(dt);
+      var on = dayHasProgress(getDay(k, false));
+      var cls = "dot" + (on ? " on" : "") + (i === 0 ? " today" : "");
+      html += '<div class="' + cls + '" title="' + esc(longDate(dt)) + '">' + dt.getDate() + "</div>";
+    }
+    $("#dots").innerHTML = html;
+  }
+
+  /* ---------------- view switching ---------------- */
+  function show(view) {
+    var views = { day: "#view-day", review: "#view-review", streak: "#view-streak" };
+    Object.keys(views).forEach(function (k) {
+      var el = $(views[k]);
+      if (el) el.hidden = k !== view;
+    });
+    document.querySelectorAll(".tabs button").forEach(function (b) {
+      b.classList.toggle("active", b.dataset.view === view);
+    });
+    if (view === "review") renderReview();
+    if (view === "streak") renderStreak();
+    if (view === "day") renderDay();
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------------- wiring ---------------- */
+  function init() {
+    load();
+    if (!storageOK) showBanner();
+
+    pickQuote();
+
+    $("#quoteBtn").addEventListener("click", pickQuote);
+
+    $("#blockForm").addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var time = $("#blockTime").value;
+      var subject = $("#blockSubject").value.trim();
+      if (!time || !subject) return;
+      var d = getDay(todayKey(), true);
+      d.blocks.push({ id: uid(), time: time, subject: subject, done: false });
+      save();
+      $("#blockSubject").value = "";
+      renderDay();
+      $("#blockSubject").focus();
+    });
+
+    $("#blockList").addEventListener("click", function (ev) {
+      var btn = ev.target.closest("button[data-act]");
+      if (!btn) return;
+      var li = btn.closest(".block");
+      if (!li) return;
+      var id = li.getAttribute("data-id");
+      var d = getDay(todayKey(), true);
+      var idx = -1;
+      for (var i = 0; i < d.blocks.length; i++) if (d.blocks[i].id === id) { idx = i; break; }
+      if (idx < 0) return;
+      if (btn.getAttribute("data-act") === "toggle") {
+        d.blocks[idx].done = !d.blocks[idx].done;
+      } else {
+        d.blocks.splice(idx, 1);
+      }
+      save();
+      renderDay();
+    });
+
+    $("#dayNote").addEventListener("input", function () {
+      getDay(todayKey(), true).note = this.value;
+      save();
+    });
+    $("#dayAchievement").addEventListener("input", function () {
+      getDay(todayKey(), true).achievement = this.value;
+      save();
+      $("#streakChip").textContent = String(currentStreak());
+    });
+
+    $("#reviewDate").addEventListener("change", function () {
+      if (!this.value) return;
+      reviewKey = this.value;
+      renderReview();
+    });
+    $("#prevDay").addEventListener("click", function () {
+      reviewKey = keyOf(addDays(parseKey(reviewKey), -1));
+      renderReview();
+    });
+    $("#nextDay").addEventListener("click", function () {
+      reviewKey = keyOf(addDays(parseKey(reviewKey), 1));
+      renderReview();
+    });
+    $("#todayJump").addEventListener("click", function () {
+      reviewKey = todayKey();
+      renderReview();
+    });
+    $("#dayChips").addEventListener("click", function (ev) {
+      var chip = ev.target.closest("button[data-key]");
+      if (!chip) return;
+      reviewKey = chip.getAttribute("data-key");
+      renderReview();
+    });
+
+    document.querySelectorAll(".tabs button").forEach(function (b) {
+      b.addEventListener("click", function () { show(b.dataset.view); });
+    });
+
+    renderDay();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
