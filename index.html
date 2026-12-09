@@ -155,7 +155,7 @@
     padding:9px 11px;
     border-right:3px solid rgba(233,196,106,.55);
   }
-  .block.done{opacity:.62;border-right-color:rgba(90,209,176,.6)}
+  .block.done{background:#0c121b;border-color:#182130;border-right-color:rgba(90,209,176,.6)}
   .tpill{
     font-variant-numeric:tabular-nums;
     font-size:12.5px;font-weight:700;color:#0f1621;
@@ -164,7 +164,7 @@
   }
   .block.done .tpill{background:linear-gradient(150deg,#8ee3cb,#43b79b)}
   .bsubject{font-size:14.5px;font-weight:600;overflow-wrap:anywhere}
-  .block.done .bsubject{text-decoration:line-through;text-decoration-thickness:1px;color:#cbd6e4}
+  .block.done .bsubject{text-decoration:line-through;text-decoration-thickness:1px;color:#9aabc0}
   .tick,.del{
     width:34px;height:34px;border-radius:10px;
     display:grid;place-items:center;
@@ -337,7 +337,7 @@
       <div class="card">
         <div class="card-head">
           <h2>خطة اليوم بالساعات</h2>
-          <span class="count" id="blockCount">0 من 0</span>
+          <span class="count" id="blockCount">0 / 0</span>
         </div>
         <div class="bar"><span id="dayBar"></span></div>
         <ul class="blocks" id="blockList"></ul>
@@ -383,7 +383,7 @@
       <div class="card">
         <div class="card-head">
           <h2 id="reviewDateTitle">—</h2>
-          <span class="count" id="reviewBlockCount">0 من 0</span>
+          <span class="count" id="reviewBlockCount">0 / 0</span>
         </div>
         <div id="reviewBlocks"></div>
       </div>
